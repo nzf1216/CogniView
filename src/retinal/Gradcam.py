@@ -93,9 +93,12 @@ def unnormalize(tensor):
     return np.clip(img, 0, 1)
 
 
+_RD = (DATA_DIR / "retina") if (DATA_DIR / "retina" / "train.csv").exists() else DATA_DIR  # accepts data/retina or data
+
+
 def main():
-    df = pd.read_csv(DATA_DIR / "retina" / "train.csv")
-    image_dir = DATA_DIR / "retina" / "train_images"
+    df = pd.read_csv(_RD / "train.csv")
+    image_dir = _RD / "train_images"
 
     # Grab up to one example per class, 5 total (matches NUM_CLASSES).
     samples = (

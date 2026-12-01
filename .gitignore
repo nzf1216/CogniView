@@ -10,3 +10,12 @@ data/
 
 # Ignore VS Code settings
 .vscode/
+.venv/
+__pycache__/
+data/
+models/
+checkpoints/
+results/
+*.pth
+*.pkl
+.env
